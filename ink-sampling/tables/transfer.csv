@@ -1,0 +1,17 @@
+id,specimen,training,status,raw_AP,local_AP,delta_AP
+F3,P.Herc. Paris 1 fr. 34,raw_only_held_fixed,post_hoc,0.332177923,0.158564376,-0.173613546
+F3,P.Herc. Paris 1 fr. 34,mixed_held_fixed,preplanned,0.230073067,0.334240756,0.104167689
+F3,P.Herc. Paris 1 fr. 34,separate_matching_training,preplanned,0.332177923,0.403507168,0.071329245
+F3,P.Herc. Paris 1 fr. 34,separate_voxel_training,secondary,0.193514320,0.178564350,-0.014949970
+F4,P.Herc. Paris 1 fr. 39,raw_only_held_fixed,post_hoc,0.209021933,0.133146147,-0.075875786
+F4,P.Herc. Paris 1 fr. 39,mixed_held_fixed,preplanned,0.137164887,0.280160728,0.142995841
+F4,P.Herc. Paris 1 fr. 39,separate_matching_training,preplanned,0.209021933,0.356630235,0.147608302
+F4,P.Herc. Paris 1 fr. 39,separate_voxel_training,secondary,0.137570594,0.154287604,0.016717010
+F5,P.Herc. 1667 Cr. 1 fr. 3,raw_only_held_fixed,post_hoc,0.156409897,0.229478974,0.073069077
+F5,P.Herc. 1667 Cr. 1 fr. 3,mixed_held_fixed,preplanned,0.206391656,0.250008272,0.043616615
+F5,P.Herc. 1667 Cr. 1 fr. 3,separate_matching_training,preplanned,0.156409897,0.259782638,0.103372741
+F5,P.Herc. 1667 Cr. 1 fr. 3,separate_voxel_training,secondary,0.134347509,0.208350708,0.074003199
+F6,P.Herc. 51 Cr. 4 fr. 8,raw_only_held_fixed,post_hoc,0.345137479,0.238927014,-0.106210465
+F6,P.Herc. 51 Cr. 4 fr. 8,mixed_held_fixed,preplanned,0.227252668,0.320826440,0.093573772
+F6,P.Herc. 51 Cr. 4 fr. 8,separate_matching_training,preplanned,0.345137479,0.341917991,-0.003219488
+F6,P.Herc. 51 Cr. 4 fr. 8,separate_voxel_training,secondary,0.180405446,0.193997890,0.013592444

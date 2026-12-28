@@ -1,0 +1,5 @@
+policy,events,mark5,useful,loss3,guard_fail,added,removed,stock_gt3,retained_gt3,stock_gt5,retained_gt5
+stock,203,187,105,35,33,134,100,105,105,81,81
+Drop,203,157,91,27,0,0,0,105,91,81,71
+GuardJoint,203,186,104,34,0,0,49,105,104,81,81
+GuardFirst,203,185,104,34,0,0,59,105,104,81,81

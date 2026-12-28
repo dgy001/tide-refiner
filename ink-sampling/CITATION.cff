@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this software and the original sources of any input data you use."
+title: "Surface Ink"
+type: software
+version: "0.1.0"
+authors:
+  - name: "Surface Ink contributors"
+license: MIT
+abstract: "CPU software for local normal displacement and matched CT ink detection on sampled papyrus surfaces."
+keywords:
+  - papyrus
+  - X-ray CT
+  - ink detection
+  - surface volumes

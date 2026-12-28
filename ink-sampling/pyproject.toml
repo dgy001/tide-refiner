@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-surface-ink"
+version = "0.1.0"
+description = "Correct and read papyrus surface volumes with matched CT texture models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy>=1.25",
+  "opencv-python-headless>=4.8",
+  "tifffile>=2023.8",
+]
+[project.optional-dependencies]
+reader = ["torch>=2.6"]
+zarr = ["zarr>=2.16,<4"]
+[project.scripts]
+surfink = "surfink.cli:main"
+[tool.setuptools]
+packages = ["surfink"]
+[tool.ruff]
+line-length = 100

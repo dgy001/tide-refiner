@@ -1,0 +1,40 @@
+{
+  "train": {
+    "F1": {
+      "source": "F1/surface_volume",
+      "mask": "F1/mask.png",
+      "labels": "F1/inklabels.png"
+    },
+    "F2": {
+      "source": "F2/surface_volume",
+      "mask": "F2/mask.png",
+      "labels": "F2/inklabels.png"
+    }
+  },
+  "test": {
+    "F3": {
+      "source": "F3/surface_volume",
+      "mask": "F3/mask.png",
+      "labels": "F3/inklabels.png"
+    },
+    "F4": {
+      "source": "F4/surface_volume",
+      "mask": "F4/mask.png",
+      "labels": "F4/inklabels.png"
+    },
+    "F5": {
+      "source": "F5/surface_volume",
+      "mask": "F5/mask.png",
+      "labels": "F5/inklabels.png"
+    },
+    "F6": {
+      "source": "F6/surface_volume",
+      "mask": "F6/mask.png",
+      "labels": "F6/inklabels.png"
+    }
+  },
+  "primary": [
+    "F3",
+    "F4"
+  ]
+}

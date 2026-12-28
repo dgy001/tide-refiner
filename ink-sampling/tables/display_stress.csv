@@ -1,0 +1,14 @@
+id,protocol,method,ap,r05,p10
+F4,initial_equal_rank,paper,0.474591624,0.477020545,0.512063133
+F4,initial_equal_rank,base,0.251225489,0.216552655,0.295748980
+F4,initial_equal_rank,fusion_base,0.430532345,0.414266850,0.458915334
+F4,initial_equal_rank,corrected,0.431078705,0.381316847,0.435285129
+F4,initial_equal_rank,fusion_corrected,0.521356554,0.489737207,0.522336865
+F4,same_smoothing,paper,0.559959261,0.543023584,0.563168655
+F4,same_smoothing,estimate,0.576411398,0.543754276,0.563103937
+F4,same_smoothing,base,0.244164548,0.202456692,0.286131278
+F4,same_smoothing,corrected,0.416719592,0.365677683,0.425763661
+F4,same_smoothing,fusion_base,0.543556730,0.526861123,0.550929869
+F4,same_smoothing,estimate_base,0.549281979,0.522583824,0.547699571
+F4,same_smoothing,fusion_corrected,0.562163792,0.535782458,0.557512831
+F4,same_smoothing,estimate_corrected,0.569894816,0.530375631,0.553522141
