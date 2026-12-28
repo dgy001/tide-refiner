@@ -1,4 +1,15 @@
-# TIDE 0.4 · Refit neighboring papyrus turns on the same grid
+# Tools for papyrus surfaces and ink
+
+| What do you have? | Start here |
+| --- | --- |
+| A 65-layer surface volume and a mask | [Surface Ink](ink-sampling/README.md#try-your-own-surface) compares four sampling methods on the same patch. The first preview needs no weights. |
+| An edit to test in VC3D | [First for VC3D](vc3d-first/README.md) previews a repair and lets you compare it with the original before saving a copy. |
+| An original mesh and an edited TIFXYZ mesh | [Guard](GUARD.md#run-on-your-files) checks the saved edit for newly introduced crossings. |
+| A surface and a registered prediction | [TIDE 0.4](#quick-start) refits the surface. Read the crossing warning below before using its output. |
+
+[Share feedback](https://github.com/dgy001/tide-refiner/issues) with the tool name, version, command, expected result and what happened. Keep scans, derived imagery, private paths and credentials out of public reports.
+
+## TIDE 0.4 · Refit neighboring papyrus turns on the same grid
 
 TIDE moves a rolled surface **after spiral normalization and before rendering**. Supply a TIFXYZ and a registered binary surface prediction. It writes a new TIFXYZ, keeping the input grid and valid vertices. An operator can compare the same material location in both drafts before deciding what to render. The CPU fit requires no new training or ink labels.
 
