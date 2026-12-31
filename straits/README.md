@@ -2,7 +2,7 @@
 
 Use this when you trust both edges of a rectangular gap on **one winding** and have a registered binary M7 volume. Compare an editable TIFXYZ proposal with GrowPatch in the same CT frame. The source stays intact.
 
-**[Download the two-case field kit · 15.9 MiB](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-Field-0.3.2.zip)** · [Full research archives](https://github.com/dgy001/tide-refiner/releases/tag/straits-research-v0.3.1) · [Recount ink detections](#does-the-repair-help-ink-detection)
+**[Download the two-case field kit · 15.9 MiB](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-Field-0.3.2.zip)** · [Full research archives](https://github.com/dgy001/tide-refiner/releases/tag/straits-research-v0.3.1) · [See all 12 ink comparisons](#all-12-ink-comparisons)
 
 > **Use Field 0.3.2 for new inputs.** The old 0.3 field command can refill coordinates suppressed by a separate mask. The new entry point refuses conflicting masks, even with `--replace`. Never remove a mask to force a repair. Confirm any intentional erasure yourself.
 
@@ -14,16 +14,9 @@ On PHerc0841, GrowPatch detected both ends of the marked region. Only Straits co
 
 ![PHerc0841 i01, mark 1. An interruption in the GrowPatch result becomes a continuous path with Straits. Both panels use the same E1 mask.](i01.png)
 
-[Download the offline viewer · 5.5 MiB](https://github.com/dgy001/tide-refiner/releases/download/straits-research-v0.3.1/Straits-E1.html) · [Recompute all 12 tiles · 16.4 MiB](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-E1-replay.zip)
-
-Open the HTML in a browser. Move the cutoff above 0.68 to break the path, then try **i04**. That tile shows why a better pixel score can still lose a connection. It overlaps earlier work. Both examples touch a crop edge. These are existing annotated marks.
-
-<details>
-<summary>See the reverse case on i04</summary>
+**The reverse on i04.** Only GrowPatch connects the first mark, even though Straits improves the tile’s average precision. This tile overlaps earlier work. Both marked regions touch a crop edge. These are controlled tests on existing annotations.
 
 ![PHerc0841 i04, mark 1. Straits raises average precision but only GrowPatch connects the marked component.](i04.png)
-
-</details>
 
 ## Where the two drafts differ
 
@@ -66,13 +59,37 @@ Pixels on a chart are correlated. Every PHerc0500P2 tile had prior overlap. Thes
 
 Download [false_calls.py](false_calls.py) and run `python3 false_calls.py` with Python 3.10 or later. It retrieves only the 0.63 MiB E1 supplement, verifies its SHA-256 and recounts its 1,024-bin histograms without installing packages. For offline use, supply the original E1 ZIP path. [All 80 rows](false_calls.csv) include the losses and matched SurfNet comparisons. This is a recount of archived predictions. It does not rerun the reader.
 
+## All 12 ink comparisons
+
+Read each row from left to right. The two CT images show the middle slice (11 of 21) along each proposed surface. White shows the human ink annotation. **Teal** marks correctly detected ink, **orange** marks misses and **purple** marks false detections on reviewed paper. The cutoff is 0.50 throughout. Average precision (AP) uses the full range of thresholds.
+
+### PHerc0841 · Seven screened tiles
+
+![PHerc0841 i00 and i01. Straits reconnects two labeled marks. Both extra false joins occur on i00.](E1-00-01.png)
+
+![PHerc0841 i02 and i03. Straits detects more of the center of i03 and adds false detections.](E1-02-03.png)
+
+![PHerc0841 i06 improves and i07 declines on the same chart.](E1-06-07.png)
+
+![PHerc0841 i08. Straits misses much of the upper mark. This is the largest AP loss among the screened tiles.](E1-08.png)
+
+### Five tiles overlapping earlier work
+
+The first two are from PHerc0841. The last three show how the same comparison looks on a second scroll, PHerc0500P2.
+
+![PHerc0841 i04 gains pixel AP but loses the crossing. AP drops on i05. Both tiles overlap earlier work.](E1-04-05.png)
+
+![PHerc0500P2 i12, i13 and i14. These three tiles overlap earlier work and show similar AP for the two repairs.](E1-12-14.png)
+
 ## Recompute the pixel and path scores
 
 Extract [the E1 replay](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-E1-replay.zip), then run `uv run --script check.py > measured.csv` inside the extracted folder. Compare with `expected.csv`. The archive contains registered human masks, cropped float32 predictions, protocols and the scorer. It replays measurements without model weights or GPU inference. SHA-256 `92a40d052524c49efc9c609948fe10682f711dd3b0a1485c8c5fee2a9164c9de`.
 
-**Why keep the two maps separate?** In a follow-up check, a simple mean of the two original maps raised pooled AP to 0.6725 on the screened seven, but neither of the two new connections survived at 0.50. The viewer lets you check i01 under *Compare mean*.
+**Why keep the two maps separate?** In a follow-up check, a simple mean of the two original maps raised pooled AP to 0.6725 on the screened seven, but neither of the two new connections survived at 0.50.
 
-[ScrollFiesta](https://github.com/Hob3rMallow/scrollfiesta_public/tree/2eff02240fb131f8248ebc43079235ca980cd57f) supplied the E1 holdouts and ink reader. The panels show matched central CT slices and the portions of one annotated component detected by each repair. Only the displayed panels are reduced. Computations use the full E1 label grid. [Data attribution](NOTICES.md) applies to the derived views and replay.
+![Upper left mark on i01 at 0.50. Only Straits connects it among the three predictions. Averaging the maps breaks the path.](E1-mean.png)
+
+[ScrollFiesta](https://github.com/Hob3rMallow/scrollfiesta_public/tree/2eff02240fb131f8248ebc43079235ca980cd57f) supplied the E1 holdouts and ink reader. The close-ups isolate a single annotated component. The full-tile panels include the surrounding reviewed paper. Only the displayed panels are reduced. Computations use the full E1 label grid. [Data attribution](NOTICES.md) applies to the derived views and replay.
 
 ## Field notes
 
