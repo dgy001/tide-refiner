@@ -6,7 +6,9 @@ Use this when you trust both edges of a rectangular gap on **one winding** and h
 
 > **Use Field 0.3.2 for new inputs.** The old 0.3 field command can refill coordinates suppressed by a separate mask. The new entry point refuses conflicting masks, even with `--replace`. Never remove a mask to force a repair. Confirm any intentional erasure yourself.
 
-## See where it fails
+**24 gains in 33 controlled repairs.** On PHerc0814 and PHerc0343P, Straits improved area-weighted surface agreement from 72.66 to 80.06 over GrowPatch. [See the junction it preserved](b42.png) and [the fibers it missed](b32.png), then replay both on CPU.
+
+## Where the two drafts differ
 
 In **b32**, both tools fill all 6,175 missing positions. Straits reports no automatic warning, yet the right-hand view loses the fiber pattern across the upper part of the patch. The middle panel is the hidden published surface. Check the matched CT section below each image.
 
@@ -31,6 +33,8 @@ Across 33 eligible erasures out of 66 requests on PHerc0814 and PHerc0343P, area
 ## Does the repair help ink detection?
 
 On seven screened tiles from three charts of PHerc0841, pooled average precision increased from 0.6057 to 0.6614 with the same frozen ScrollFiesta reader. At a fixed cutoff of 0.5, that meant **170,898 more annotated positives and 107,815 fewer false positives**. Continuous crossings improved from 0 to 2 of 14 eligible components. False joins also increased from one pair to three.
+
+**With SurfNet applied to both drafts**, pooled AP rose from 0.6153 to 0.7136 on those seven tiles. Four improved and three regressed. At 0.5 the Straits route found 291,492 more labeled positive pixels with 109,486 fewer false positives. Both routes linked one of 14 components and made one false join. This was a secondary comparison on one scroll. See the [E1 supplement](https://github.com/dgy001/tide-refiner/releases/download/straits-research-v0.3.1/Straits-E1-20261230.zip) for per-tile scores and the registered protocol.
 
 The table below is an additional retrospective check. For each row, cap false calls at GrowPatch's count at 0.5. Include only whole Straits score bins that fit under that cap. This uses the labels to select a diagnostic cutoff per row. It cannot specify a threshold for a new scroll.
 
