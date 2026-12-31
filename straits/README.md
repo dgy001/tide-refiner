@@ -8,6 +8,23 @@ Use this when you trust both edges of a rectangular gap on **one winding** and h
 
 **24 gains in 33 controlled repairs.** On PHerc0814 and PHerc0343P, Straits improved area-weighted surface agreement from 72.66 to 80.06 over GrowPatch. [See the junction it preserved](b42.png) and [the fibers it missed](b32.png), then replay both on CPU.
 
+## Can a repair reconnect an ink trace?
+
+On PHerc0841, GrowPatch detected both ends of the marked region. Only Straits connected them at the same 0.50 cutoff. The intact surface also gave a continuous trace. Compare the last two columns.
+
+![PHerc0841 i01, mark 1. An interruption in the GrowPatch result becomes a continuous path with Straits. Both panels use the same E1 mask.](i01.png)
+
+[Download the offline viewer · 5.5 MiB](https://github.com/dgy001/tide-refiner/releases/download/straits-research-v0.3.1/Straits-E1.html) · [Recompute all 12 tiles · 16.4 MiB](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-E1-replay.zip)
+
+Open the HTML in a browser. Move the cutoff above 0.68 to break the path, then try **i04**. That tile shows why a better pixel score can still lose a connection. It overlaps earlier work. Both examples touch a crop edge. These are existing annotated marks.
+
+<details>
+<summary>See the reverse case on i04</summary>
+
+![PHerc0841 i04, mark 1. Straits raises average precision but only GrowPatch connects the marked component.](i04.png)
+
+</details>
+
 ## Where the two drafts differ
 
 In **b32**, both tools fill all 6,175 missing positions. Straits reports no automatic warning, yet the right-hand view loses the fiber pattern across the upper part of the patch. The middle panel is the hidden published surface. Check the matched CT section below each image.
@@ -48,6 +65,14 @@ The table below is an additional retrospective check. For each row, cap false ca
 Pixels on a chart are correlated. Every PHerc0500P2 tile had prior overlap. These counts do not demonstrate new letters or establish a gain on independent scrolls.
 
 Download [false_calls.py](false_calls.py) and run `python3 false_calls.py` with Python 3.10 or later. It retrieves only the 0.63 MiB E1 supplement, verifies its SHA-256 and recounts its 1,024-bin histograms without installing packages. For offline use, supply the original E1 ZIP path. [All 80 rows](false_calls.csv) include the losses and matched SurfNet comparisons. This is a recount of archived predictions. It does not rerun the reader.
+
+## Recompute the pixel and path scores
+
+Extract [the E1 replay](https://github.com/dgy001/tide-refiner/raw/refs/heads/main/straits/Straits-E1-replay.zip), then run `uv run --script check.py > measured.csv` inside the extracted folder. Compare with `expected.csv`. The archive contains registered human masks, cropped float32 predictions, protocols and the scorer. It replays measurements without model weights or GPU inference. SHA-256 `92a40d052524c49efc9c609948fe10682f711dd3b0a1485c8c5fee2a9164c9de`.
+
+**Why keep the two maps separate?** In a follow-up check, a simple mean of the two original maps raised pooled AP to 0.6725 on the screened seven, but neither of the two new connections survived at 0.50. The viewer lets you check i01 under *Compare mean*.
+
+[ScrollFiesta](https://github.com/Hob3rMallow/scrollfiesta_public/tree/2eff02240fb131f8248ebc43079235ca980cd57f) supplied the E1 holdouts and ink reader. The panels show matched central CT slices and the portions of one annotated component detected by each repair. Only the displayed panels are reduced. Computations use the full E1 label grid. [Data attribution](NOTICES.md) applies to the derived views and replay.
 
 ## Field notes
 
