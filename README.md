@@ -2,6 +2,7 @@
 
 | What do you have? | Start here |
 | --- | --- |
+| A gap between two verified edges on one sheet | [Straits Field 0.3.2](straits/) compares two repairs on real CT. Use this version for new inputs to protect mask exclusions. |
 | A 65-layer surface volume and a mask | [Surface Ink](ink-sampling/README.md#try-your-own-surface) compares four sampling methods on the same patch. The first preview needs no weights. |
 | An edit to test in VC3D | [First for VC3D](vc3d-first/README.md) previews a repair and lets you compare it with the original before saving a copy. |
 | An original mesh and an edited TIFXYZ mesh | [Guard](GUARD.md#run-on-your-files) checks the saved edit for newly introduced crossings. |
